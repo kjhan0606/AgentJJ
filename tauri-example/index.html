@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentJJ - AI Orchestrator</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Custom Titlebar -->
+    <div class="titlebar" data-tauri-drag-region>
+      <div class="titlebar-logo">
+        <span class="logo-icon">🤖</span>
+        <span class="logo-text">AgentJJ</span>
+      </div>
+      <div class="titlebar-buttons">
+        <button class="btn-minimize">─</button>
+        <button class="btn-maximize">□</button>
+        <button class="btn-close">✕</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3>🎯 Goals</h3>
+          <button class="sidebar-btn active">
+            <span class="icon">📋</span>
+            <span>Current Goal</span>
+          </button>
+          <button class="sidebar-btn">
+            <span class="icon">📁</span>
+            <span>History</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>⚙️ Settings</h3>
+          <button class="sidebar-btn">
+            <span class="icon">🔄</span>
+            <span>Provider</span>
+            <span class="badge">Gemini</span>
+          </button>
+          <button class="sidebar-btn">
+            <span class="icon">🎨</span>
+            <span>Theme</span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="status-indicator online"></div>
+          <span>Connected</span>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <main class="main-panel">
+        <!-- Goal Input Card -->
+        <div class="card glass goal-card">
+          <div class="card-header">
+            <h2>🎯 New Goal</h2>
+            <span class="tag">Ready</span>
+          </div>
+          <div class="card-content">
+            <div class="input-group">
+              <label>Goal Title</label>
+              <input type="text" class="input" placeholder="What do you want to build?">
+            </div>
+            <div class="input-group">
+              <label>Description</label>
+              <textarea class="input textarea" placeholder="Describe your goal in detail..."></textarea>
+            </div>
+            <button class="btn btn-primary btn-glow">
+              <span>🚀 Create Plan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Execution Panel -->
+        <div class="card glass execution-card">
+          <div class="card-header">
+            <h2>📊 Execution Progress</h2>
+            <div class="progress-info">
+              <span class="progress-text">Phase 2 of 3</span>
+              <span class="progress-percent">67%</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 67%"></div>
+            </div>
+
+            <div class="phases">
+              <div class="phase completed">
+                <span class="phase-icon">✓</span>
+                <span class="phase-name">Phase 1: Setup</span>
+              </div>
+              <div class="phase active">
+                <span class="phase-icon spinning">⟳</span>
+                <span class="phase-name">Phase 2: Implementation</span>
+              </div>
+              <div class="phase pending">
+                <span class="phase-icon">○</span>
+                <span class="phase-name">Phase 3: Testing</span>
+              </div>
+            </div>
+
+            <div class="current-step">
+              <div class="step-header">
+                <span class="step-label">Current Step:</span>
+                <span class="step-name">Creating main.py</span>
+              </div>
+              <div class="step-output">
+                <pre><code>Creating file: src/main.py
+Writing module imports...
+Adding main function...</code></pre>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button class="btn btn-success">✓ Approve</button>
+              <button class="btn btn-warning">⏸ Pause</button>
+              <button class="btn btn-danger">✕ Cancel</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Panel - Output -->
+      <aside class="output-panel">
+        <div class="card glass">
+          <div class="card-header">
+            <h2>💬 Claude Output</h2>
+            <button class="btn-icon">📋</button>
+          </div>
+          <div class="output-content">
+            <div class="output-line">
+              <span class="timestamp">14:32:01</span>
+              <span class="message">Reading project structure...</span>
+            </div>
+            <div class="output-line">
+              <span class="timestamp">14:32:03</span>
+              <span class="message">Creating src/main.py</span>
+            </div>
+            <div class="output-line success">
+              <span class="timestamp">14:32:05</span>
+              <span class="message">✓ File created successfully</span>
+            </div>
+            <div class="output-line typing">
+              <span class="timestamp">14:32:07</span>
+              <span class="message">Writing code<span class="dots">...</span></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="statusbar">
+      <div class="status-left">
+        <span class="status-item">
+          <span class="dot green"></span>
+          Gemini Connected
+        </span>
+        <span class="status-item">
+          <span class="dot green"></span>
+          Claude Ready
+        </span>
+      </div>
+      <div class="status-right">
+        <span class="status-item">Model: gemini-2.0-flash</span>
+        <span class="status-item">Theme: Glassmorphism</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/main.js"></script>
+</body>
+</html>

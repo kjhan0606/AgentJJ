@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentjj"
+version = "0.3.0"
+description = "Gemini + Claude-code integrated TUI application"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.47.0",
+    "google-genai>=1.0.0",
+    "pyperclip>=1.8.0",
+    "rich>=13.0.0",
+    "pyfiglet>=0.8.0",
+    "gitpython>=3.1.0",
+]
+
+[project.optional-dependencies]
+voice = [
+    "SpeechRecognition>=3.10.0",
+    "pyaudio>=0.2.13",
+]
+sound = [
+    "simpleaudio>=1.0.4",
+    "numpy>=1.20.0",
+]
+image = [
+    "pillow>=10.0.0",
+]
+all = [
+    "SpeechRecognition>=3.10.0",
+    "pyaudio>=0.2.13",
+    "simpleaudio>=1.0.4",
+    "numpy>=1.20.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+agentjj = "agentjj.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentjj"]
